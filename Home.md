@@ -2,15 +2,9 @@ Welcome to the doctr wiki!
 
 ## Maintainer notes
 ### Release process
-- Create a release on Github
-- Pull the latest version of master
-- Edit locally your setup.py with version
-- Then build the wheel and upload to pypi using:
-```
-rm -r dist/*
-BUILD_VERSION='X.Y.Z' python setup.py sdist bdist_wheel
-twine upload dist/*
-```
+- Check that the versions in setup.py & .conda/meta.yaml are correct
+- Create a release on Github where the name and especially the tag matches the version specified in setup.py (e.g.: v0.11.0)
+- After releasing apply post-release modifications ref.: https://github.com/mindee/doctr/commit/251aa22bdcac263767c6957c8f18c18bb2d20ffe
 
 Then build the conda package and upload to anaconda:
 ```
@@ -20,7 +14,7 @@ rm -rf conda-dist/
 BUILD_VERSION='X.Y.Z' python setup.py sdist
 mkdir conda-dist
 conda-build ./conda/ -c pytorch --output-folder conda-dist
-ls -l conda-dist/noarch/*tar.bz2
+ls -l conda-dist/noarch/*conda
 
-anaconda upload conda-dist/noarch/*tar.bz2 -u mindee
+anaconda upload conda-dist/noarch/*conda -u mindee
 ```
