@@ -16,19 +16,27 @@ mkdir conda-dist
 conda-build ./conda/ -c pytorch --output-folder conda-dist
 ls -l conda-dist/noarch/*conda
 
+anaconda upload conda-dist/noarch/*conda -u mindee
+```
+
 ## Training process
 ### Classification & Orientation
-
+```
 - default config (`batch_size` adjusted to machine capacity)
-
+```
 ### Recognition
-
+```
 - default config (`batch_size` adjusted to machine capacity)
-
+```
 ### Detection
-
-
-
-
-anaconda upload conda-dist/noarch/*conda -u mindee
+# TODO: Adjust after experiments
+```
+--epochs 25
+-b 4
+--grad_accumulation 16 (effective bs of 64)
+--rotation
+--eval-straight (faster eval)
+--save-interval-epoch
+--optim adamw
+--lr 0.0001
 ```
