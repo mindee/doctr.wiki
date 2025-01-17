@@ -22,10 +22,12 @@ anaconda upload conda-dist/noarch/*conda -u mindee
 ## Training process
 ### Classification & Orientation
 ```
+--epochs 40
 - default config (`batch_size` adjusted to machine capacity)
 ```
 ### Recognition
 ```
+--epochs 20
 - default config (`batch_size` adjusted to machine capacity)
 ```
 ### Detection
