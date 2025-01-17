@@ -16,5 +16,19 @@ mkdir conda-dist
 conda-build ./conda/ -c pytorch --output-folder conda-dist
 ls -l conda-dist/noarch/*conda
 
+## Training process
+### Classification & Orientation
+
+- default config (`batch_size` adjusted to machine capacity)
+
+### Recognition
+
+- default config (`batch_size` adjusted to machine capacity)
+
+### Detection
+
+
+
+
 anaconda upload conda-dist/noarch/*conda -u mindee
 ```
