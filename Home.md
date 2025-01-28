@@ -21,24 +21,32 @@ anaconda upload conda-dist/noarch/*conda -u mindee
 
 ## Training process
 ### Classification & Orientation
+Acc: 99% +
+
 ```
 --epochs 40
 - default config (`batch_size` adjusted to machine capacity)
 ```
 ### Recognition
+exact + partial: 99,9% +
+
 ```
 --epochs 20
 - default config (`batch_size` adjusted to machine capacity)
 ```
 ### Detection
-# TODO: Adjust after experiments
+Precision: 82% ++
+Recall: 76% ++
+Mean IoU: 60% +
+
+# NOTE: polylr power is set to 0.5 instead of default 1.0
 ```
 --epochs 25
--b 4
---grad_accumulation 16 (effective bs of 64)
+-b 2
 --rotation
 --eval-straight (faster eval)
 --save-interval-epoch
 --optim adamw
---lr 0.0001
+--lr 0.001
+--sched polylr
 ```
