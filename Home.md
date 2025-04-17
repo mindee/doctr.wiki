@@ -20,6 +20,13 @@ anaconda upload conda-dist/noarch/*conda -u mindee
 ```
 
 ## Training process
+### Mindee internal datasets
+#### Detection & page orientation
+- /doctr_trainings/mindeevisionv2_detection/detection_set_doctr/train/
+- /doctr_trainings/mindeevisionv2_detection/detection_set_doctr/val/
+#### Recognition & crop orientation
+-
+-
 ### Classification & Orientation
 Acc: 99% +
 
@@ -39,14 +46,5 @@ Precision: 82% ++
 Recall: 76% ++
 Mean IoU: 60% +
 
-# NOTE: polylr power is set to 0.5 instead of default 1.0
-```
---epochs 25
--b 2
---rotation
---eval-straight (faster eval)
---save-interval-epoch
---optim adamw
---lr 0.001
---sched polylr
-```
+TODO: specify config
+
